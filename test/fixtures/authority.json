@@ -1,0 +1,5 @@
+{"ok":true,"data":{"count":3,"authority_sites":223912345,"results":[
+{"domain":"stripe.com","known":true,"authority_raw":58210,"domain_authority":88.82,"global_rank":412,"referring_domains":1204551,"outbound_hosts":3120},
+{"domain":"notion.so","known":true,"authority_raw":52011,"domain_authority":79.36,"global_rank":2817,"referring_domains":402113,"outbound_hosts":880},
+{"domain":"unseen-example-domain.com","known":false,"authority_raw":null,"domain_authority":0.0,"global_rank":null,"referring_domains":0,"outbound_hosts":0}],
+"remaining":9,"limit":10}}

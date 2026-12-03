@@ -1,0 +1,55 @@
+name: "SpecStream Backlink and Authority Check"
+description: "Domain authority 0 to 100, global rank and top referring domains for up to 50 domains, free with no key."
+author: "SpecStream"
+branding:
+  icon: "link"
+  color: "blue"
+inputs:
+  domains:
+    description: "Domains to check, separated by commas, spaces or new lines. Up to 50 free, 100 with an API key."
+    required: false
+    default: ""
+  domains-file:
+    description: "Path to a text file with one domain per line. Lines starting with # are skipped."
+    required: false
+    default: ""
+  api-key:
+    description: "Optional SpecStream API key. Without it the free check runs, limited per runner address each day."
+    required: false
+    default: ""
+  referrers-for:
+    description: "How many of the domains get a top referring domains table, in the order given. 0 turns it off."
+    required: false
+    default: "1"
+  referrers-limit:
+    description: "Referring domains to list for each of them, up to 25."
+    required: false
+    default: "10"
+  min-authority:
+    description: "Fail the step when a scored domain is below this authority (0 to 100). 0 never fails."
+    required: false
+    default: "0"
+  output-file:
+    description: "Optional path for the full JSON report."
+    required: false
+    default: ""
+  fail-on-error:
+    description: "Fail the step when SpecStream does not answer or the free limit is reached. Off by default."
+    required: false
+    default: "false"
+outputs:
+  checked:
+    description: "Number of domains checked."
+  lowest-authority:
+    description: "Lowest authority among the scored domains."
+  json:
+    description: "The full report as JSON."
+  summary:
+    description: "The Step Summary as Markdown, ready for a pull request comment."
+  badge-markdown:
+    description: "Markdown for a live SpecStream Authority badge of the first scored domain."
+  report-file:
+    description: "Path of the JSON report when output-file is set."
+runs:
+  using: "node24"
+  main: "src/index.mjs"
