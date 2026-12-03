@@ -10,15 +10,15 @@ jobs:
   unit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
       - run: npm test
   live:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: check
         uses: ./
         with:
@@ -29,3 +29,4 @@ jobs:
       - run: |
           echo "checked=${{ steps.check.outputs.checked }} lowest=${{ steps.check.outputs.lowest-authority }}"
           test "${{ steps.check.outputs.checked }}" = "3" || test "${{ steps.check.outputs.checked }}" = "0"
+          cat out/report.json || true

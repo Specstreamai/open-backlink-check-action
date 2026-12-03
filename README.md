@@ -79,7 +79,7 @@ The step fails when a site on your list scores below 40, so a weak placement nev
         uses: Specstreamai/open-backlink-check-action@v1
         with:
           domains: ${{ vars.TRACKED_DOMAINS }}
-      - uses: actions/github-script@v7
+      - uses: actions/github-script@v9
         env:
           SUMMARY: ${{ steps.authority.outputs.summary }}
         with:
@@ -98,7 +98,7 @@ The step fails when a site on your list scores below 40, so a weak placement nev
         with:
           domains: yourcompany.com
           output-file: authority/report.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: authority-${{ github.run_id }}
           path: authority/report.json
