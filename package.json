@@ -1,6 +1,6 @@
 {
   "name": "open-backlink-check-action",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "GitHub Action: domain authority, global rank and top referring domains from SpecStream's open web link graph.",
   "type": "module",
   "private": true,

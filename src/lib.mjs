@@ -29,8 +29,9 @@ export function parseDomains(...sources) {
       for (const piece of body.split(/[,\s;]+/)) {
         if (!piece) continue;
         const domain = normalizeDomain(piece);
-        if (!domain) invalid.push(piece);
-        else if (!seen.has(domain)) {
+        if (!domain) {
+          if (!/^(domain|domains|site|sites|url|website)$/i.test(piece)) invalid.push(piece);
+        } else if (!seen.has(domain)) {
           seen.add(domain);
           out.push(domain);
         }
@@ -38,6 +39,14 @@ export function parseDomains(...sources) {
     }
   }
   return { domains: out, invalid };
+}
+
+// A file gives one domain per line, in its first column, so a CSV with a name column reads cleanly.
+export function firstColumn(text) {
+  return String(text ?? "")
+    .split(/\r?\n/)
+    .map((line) => line.replace(/#.*$/, "").split(/[,;\t]/)[0].trim().replace(/^"|"$/g, ""))
+    .join("\n");
 }
 
 export class ApiError extends Error {
@@ -81,7 +90,8 @@ async function call(fetchImpl, url, { method = "GET", body, apiKey } = {}) {
 export async function fetchAuthority(domains, { apiKey = "", base = API, fetchImpl = fetch } = {}) {
   if (apiKey) {
     const url = `${base}/v1/authority?domains=${encodeURIComponent(domains.join(","))}`;
-    const doc = await call(fetchImpl, url, { apiKey });
+    // The metered API answers {"data": {...}}.
+    const doc = (await call(fetchImpl, url, { apiKey })).data || {};
     return { results: doc.results || [], authoritySites: Number(doc.authority_sites || 0), remaining: null };
   }
   const doc = await call(fetchImpl, `${base}/v1/public/tools/authority`, { method: "POST", body: { domains } });
@@ -98,7 +108,7 @@ export async function fetchAuthority(domains, { apiKey = "", base = API, fetchIm
 export async function fetchReferrers(domain, limit, { apiKey = "", base = API, fetchImpl = fetch } = {}) {
   if (apiKey) {
     const url = `${base}/v1/backlinks?target=${encodeURIComponent(domain)}&mode=domains&limit=${limit}&sort=authority`;
-    const doc = await call(fetchImpl, url, { apiKey });
+    const doc = (await call(fetchImpl, url, { apiKey })).data || {};
     return {
       domain,
       referringDomains: Number(doc.counts?.referring_domains || 0),

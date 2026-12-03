@@ -8,6 +8,7 @@ import {
   authorityRows,
   badgeMarkdown,
   fetchAuthority,
+  firstColumn,
   fetchReferrers,
   parseDomains,
   summaryMarkdown,
@@ -39,7 +40,7 @@ async function main() {
   let fileText = "";
   const file = input("domains-file");
   if (file) fileText = readFileSync(resolve(process.env.GITHUB_WORKSPACE || ".", file), "utf8");
-  const { domains, invalid } = parseDomains(input("domains"), fileText);
+  const { domains, invalid } = parseDomains(input("domains"), firstColumn(fileText));
   if (!domains.length) throw new Error("Give at least one domain in `domains` or `domains-file`, for example stripe.com.");
 
   const cap = apiKey ? MAX_KEYED_DOMAINS : MAX_FREE_DOMAINS;

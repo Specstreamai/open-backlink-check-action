@@ -7,6 +7,7 @@ import {
   badgeMarkdown,
   fetchAuthority,
   fetchReferrers,
+  firstColumn,
   normalizeDomain,
   parseDomains,
   rankShare,
@@ -51,11 +52,26 @@ test("free authority call posts every domain in one request", async () => {
 
 test("keyed authority call uses the metered API with a bearer key", async () => {
   const seen = [];
-  const keyed = { request_id: "r1", count: 1, authority_sites: 223912345, results: fixture("authority").data.results.slice(0, 1) };
+  const keyed = { data: { request_id: "r1", count: 1, authority_sites: 223912345, results: fixture("authority").data.results.slice(0, 1), price_usd: 0.0005 } };
   const got = await fetchAuthority(["stripe.com"], { apiKey: "sk_test", fetchImpl: fakeFetch(keyed, 200, seen) });
   assert.equal(seen[0].url, "https://api.specstream.ai/v1/authority?domains=stripe.com");
   assert.equal(seen[0].init.headers.authorization, "Bearer sk_test");
   assert.equal(got.results[0].domain, "stripe.com");
+  assert.equal(got.authoritySites, 223912345);
+});
+
+test("keyed referrers read the metered API's data envelope", async () => {
+  const seen = [];
+  const keyed = { data: { target: "stripe.com", counts: { referring_domains: 110834 }, referring_domains: fixture("backlinks").data.referring_domains } };
+  const got = await fetchReferrers("stripe.com", 2, { apiKey: "sk_test", fetchImpl: fakeFetch(keyed, 200, seen) });
+  assert.equal(seen[0].url, "https://api.specstream.ai/v1/backlinks?target=stripe.com&mode=domains&limit=2&sort=authority");
+  assert.equal(got.referringDomains, 110834);
+  assert.deepEqual(got.rows.map((row) => row.domain), ["github.com", "wikipedia.org"]);
+});
+
+test("a domains file is read by its first column", () => {
+  const file = "domain,name,parent\nstripe.com,Stripe,payments.example.com\n\"notion.so\",Notion,\n";
+  assert.deepEqual(parseDomains("", firstColumn(file)), { domains: ["stripe.com", "notion.so"], invalid: [] });
 });
 
 test("rate limit becomes an ApiError with the sign up link", async () => {

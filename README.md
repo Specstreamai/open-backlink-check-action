@@ -143,7 +143,7 @@ Authority is computed from the link graph of SpecStream's own web index, which s
 * [Open Web Authority](https://github.com/Specstreamai/open-web-authority): the 100,000 most linked commercial domains as an open dataset.
 * [DORA Subprocessor Check](https://github.com/Specstreamai/dora-subprocessor-check-action): the companion action for EU DORA fourth party mapping.
 
-SpecStream is the live web data engine: search, extraction, structured lists and monitors from the live web, with a source for every value. [specstream.ai](https://specstream.ai/?utm_source=github_action&utm_medium=open_backlink_check)
+SpecStream is the live web data engine: search, extraction, structured data, signals and monitors from the live web, with a source for every value. [specstream.ai](https://specstream.ai/?utm_source=github_action&utm_medium=open_backlink_check)
 
 ## License
 
