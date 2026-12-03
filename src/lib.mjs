@@ -116,6 +116,10 @@ export async function fetchReferrers(domain, limit, { apiKey = "", base = API, f
 
 const whole = (n) => Number(n || 0).toLocaleString("en-US");
 
+// The index counts a site's outbound hosts up to 5,000.
+export const OUTBOUND_CAP = 5000;
+export const outbound = (n) => (Number(n || 0) >= OUTBOUND_CAP ? `${whole(OUTBOUND_CAP)}+` : whole(n));
+
 // Rank 1,234 of 223.9M domains -> "top 0.0006%".
 export function rankShare(rank, total) {
   if (!rank || !total) return "";
@@ -167,12 +171,12 @@ export function summaryMarkdown({ rows, authoritySites, referrers = [], invalid 
   lines.push("| --- | ---: | ---: | ---: | ---: | ---: |");
   for (const row of rows) {
     if (!row.known) {
-      lines.push(`| ${cell(row.domain)} | not in the graph yet | | | ${whole(row.referringDomains)} | ${whole(row.outboundHosts)} |`);
+      lines.push(`| ${cell(row.domain)} | not in the graph yet | | | ${whole(row.referringDomains)} | ${outbound(row.outboundHosts)} |`);
       continue;
     }
     const flag = minAuthority > 0 && row.authority < minAuthority ? " ⚠️" : "";
     lines.push(
-      `| ${cell(row.domain)} | **${row.authority.toFixed(1)}**${flag} | ${row.globalRank ? whole(row.globalRank) : ""} | ${rankShare(row.globalRank, authoritySites)} | ${whole(row.referringDomains)} | ${whole(row.outboundHosts)} |`
+      `| ${cell(row.domain)} | **${row.authority.toFixed(1)}**${flag} | ${row.globalRank ? whole(row.globalRank) : ""} | ${rankShare(row.globalRank, authoritySites)} | ${whole(row.referringDomains)} | ${outbound(row.outboundHosts)} |`
     );
   }
   lines.push("");

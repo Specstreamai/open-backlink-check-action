@@ -25,14 +25,15 @@ jobs:
           domains: yourcompany.com, competitor-one.com, competitor-two.com
 ```
 
-Every Monday the run page shows a table like this:
+For stripe.com, notion.so and github.com on December 3, 2026, the run page showed:
 
 | Domain | Authority | Global rank | Share of the web | Referring domains | Outbound hosts |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| stripe.com | **88.8** | 412 | top 0.00018% | 1,204,551 | 3,120 |
-| notion.so | **79.4** | 2,817 | top 0.0013% | 402,113 | 880 |
+| stripe.com | **71.0** | 265 | top 0.00012% | 110,834 | 5,000+ |
+| notion.so | **68.6** | 422 | top 0.00019% | 38,464 | 5,000+ |
+| github.com | **84.7** | 19 | top 0.0000085% | 837,550 | 5,000+ |
 
-followed by the strongest referring domains of the first domain and a badge you can paste into a README. The figures above show the layout; your run shows live values.
+followed by the strongest referring domains of the first domain (for stripe.com: google.com 92.8, wordpress.org 88.6, microsoft.com 86.7) and a badge you can paste into a README.
 
 ## Inputs
 
